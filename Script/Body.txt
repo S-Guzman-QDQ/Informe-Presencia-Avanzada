@@ -1,0 +1,15 @@
+<body style="font-family: Arial, sans-serif;">
+
+    <div style="max-width: 600px; margin: 0 auto; padding: 20px; ">
+        <h2 style="color: #333;">Hola!</h2>
+        <p>@Body1</p>      
+
+        
+        <p>Cordialmente,<br>@botname</p>
+        <div style="text-align: left; margin-top: 20px;">
+            <img src="@imagenfirma" alt="Signature" style="max-width: 150px;">
+        </div>
+        
+    </div>
+    
+</body>

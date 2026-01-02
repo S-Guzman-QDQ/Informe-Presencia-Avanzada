@@ -1,0 +1,451 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Actualizar_Plantilla_Competidores" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dt_Competidores" Type="InArgument(sd:DataTable)" />
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1488,7723</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Actualizar_Plantilla_Competidores_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Word.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Word.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Actualizar_Plantilla_Competidores" sap:VirtualizedContainerService.HintSize="920,7458" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="PalabraCompetidor1" />
+      <Variable x:TypeArguments="x:String" Name="PalabraCompetidor2" />
+      <Variable x:TypeArguments="x:String" Name="PalabraCompetidor3" />
+      <Variable x:TypeArguments="x:Boolean" Name="NoDatosEncontrados" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Init Log Message" sap:VirtualizedContainerService.HintSize="858,181" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Actualizando competidores&quot;]" />
+    <ui:MultipleAssign DisplayName="Multiple Assign Competidores" sap:VirtualizedContainerService.HintSize="858,218" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[PalabraCompetidor1]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[in_dt_Competidores(0)("Column-0 Url").tostring]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[PalabraCompetidor2]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[in_dt_Competidores(1)("Column-0 Url").tostring]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[PalabraCompetidor3]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[in_dt_Competidores(2)("Column-0 Url").tostring]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+    </ui:MultipleAssign>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Edge: SE Ranking" sap:VirtualizedContainerService.HintSize="858,6971" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="824,6731" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:Boolean" Name="booCompetidor1" />
+              <Variable x:TypeArguments="x:Boolean" Name="booCompetidor2" />
+              <Variable x:TypeArguments="x:Boolean" Name="booCompetidor3" />
+              <Variable x:TypeArguments="x:Boolean" Name="CompetidoresCargados" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DisplayName="Click 'Guardarkeyboard_arrow_d…' 1" sap:VirtualizedContainerService.HintSize="762,197" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/report/create?template_id=124460" DesignTimeRectangle="889, 379, 453, 44" DesignTimeScaleFactor="0.8999999761581421" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='widget-4' tableRow='2' tag='DIV' innertext='No se puede generar una vista previa de esta sección' parentclass='se-notification-base se-notification-base_type-warning se-notification-2' tableCol='1' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='widget-4' class='se-notification-2__wrapper' tag='DIV' innertext='No se puede generar una vista previa de esta sección' parentclass='se-notification-base se-notification-base_type-warning se-notification-2' type='' aaname='' check:text='No se puede generar una vista previa de esta sección' /&gt;" Guid="9ca80d1e-2fe6-4591-9b43-640990d35e13" ImageBase64="" InformativeScreenshot="038b074897506478e29fc26f8b0ddf07.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <Parallel DisplayName="Parallel Click en Editar Primer Competidor" sap:VirtualizedContainerService.HintSize="762,284" sap2010:WorkflowViewState.IdRef="Parallel_1">
+              <uix:NHover DisplayName="Hover 'No se'" sap:VirtualizedContainerService.HintSize="334,197" HoverTime="1" sap2010:WorkflowViewState.IdRef="NHover_1" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V3">
+                <uix:NHover.Target>
+                  <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/report/create?template_id=124460" DesignTimeRectangle="1649, 736, 453, 44" DesignTimeScaleFactor="0.8999999761581421" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='widget-4' tableRow='2' tag='DIV' class='se-notification-2__wrapper' visibleinnertext='No se puede generar una vista previa de esta sección' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='widget-4' type='' tag='DIV' class='se-notification-2__wrapper' visibleinnertext='No se puede generar una vista previa de esta sección' aaname='' check:text='No se puede generar una vista previa de esta sección' /&gt;" Guid="797961dc-8833-49fb-b86a-75393e79dee3" ImageBase64="" InformativeScreenshot="35480fc6c79344a871f086a55c788d93.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+                </uix:NHover.Target>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </uix:NHover>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DisplayName="Click 'SVG'" sap:VirtualizedContainerService.HintSize="334,197" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V3">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/report/create?template_id=124460" DesignTimeRectangle="12, 82, 0, 0" DesignTimeScaleFactor="0.8999999761581421" ElementType="Icon" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='widget-4' tableRow='2' tag='path' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='widget-4' type='' tag='path' class='' aaname='' /&gt;" Guid="6878a598-2426-4c92-b32f-6007c5e0bca8" ImageBase64="" InformativeScreenshot="a576586cca0a2056e4f1ce7910b8b4d6.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+                </uix:NClick.Target>
+              </uix:NClick>
+            </Parallel>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DelayBefore="1.5" DisplayName="Type Into 'INPUT' 1" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="762,258" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="WindowMessages" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Text="[PalabraCompetidor1]" Version="V3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/reports" DesignTimeRectangle="1873, 519, 196, 29" DesignTimeScaleFactor="0.800000011920929" ElementType="InputBox" FullSelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl tableRow='2' tag='INPUT' type='string' /&gt;" FuzzySelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl class='se-input-2__area' tag='INPUT' type='string' aaname='' /&gt;" Guid="3012e931-126d-4430-9dd1-3edb8016b304" ImageBase64="" InformativeScreenshot="689a47e0a1bbaa8dbadc84c80b93089b.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1.5" DisplayName="Click 'Guardarkeyboard_arrow_d…' 1" sap:VirtualizedContainerService.HintSize="762,197" sap2010:WorkflowViewState.IdRef="NClick_7" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/reports" DesignTimeRectangle="1803, 932, 120, 29" DesignTimeScaleFactor="0.800000011920929" FullSelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;button&amp;gt;span' parentid='widget-4' tableRow='2' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl type='' parentid='widget-4' class='se-button-2__wrapper' tag='SPAN' aaname='' check:innerText='GUARDAR' /&gt;" Guid="3bb9c27b-ed3d-428a-a190-91e8e18ac31e" ImageBase64="" InformativeScreenshot="d7465600b301a0268285582759c48e0a.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DisplayName="Click 'Guardarkeyboard_arrow_d…' 1" sap:VirtualizedContainerService.HintSize="762,197" sap2010:WorkflowViewState.IdRef="NClick_11" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/report/create?template_id=124460" DesignTimeRectangle="889, 494, 453, 44" DesignTimeScaleFactor="0.8999999761581421" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' parentid='widget-5' class='se-notification-2__wrapper' tag='DIV' aaname='' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' parentid='widget-5' class='se-notification-2__wrapper' tag='DIV' aaname='' check:innerText='No se puede generar una vista previa de esta sección' /&gt;" Guid="88f9988d-f960-47d9-a34b-d1bb9da1005c" ImageBase64="" InformativeScreenshot="83f8e5904ee644c940d0065b0f8a28ac.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NMouseScroll KeyModifiers="{x:Null}" Direction="Up" DisplayName="Mouse Scroll" sap:VirtualizedContainerService.HintSize="762,152" sap2010:WorkflowViewState.IdRef="NMouseScroll_1" InteractionMode="HardwareEvents" MovementUnits="1" Version="V3" />
+            <Parallel DisplayName="Parallel Click en Editar Segundo Competidor" sap:VirtualizedContainerService.HintSize="762,284" sap2010:WorkflowViewState.IdRef="Parallel_2">
+              <uix:NHover DisplayName="Hover 'No se'" sap:VirtualizedContainerService.HintSize="334,197" HoverTime="1" sap2010:WorkflowViewState.IdRef="NHover_2" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V3">
+                <uix:NHover.Target>
+                  <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/report/create?template_id=124460" DesignTimeRectangle="889, 494, 453, 44" DesignTimeScaleFactor="0.8999999761581421" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' parentid='widget-5' class='se-notification-2__wrapper' tag='DIV' aaname='' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' parentid='widget-5' class='se-notification-2__wrapper' tag='DIV' aaname='' check:innerText='No se puede generar una vista previa de esta sección' /&gt;" Guid="12c33cb4-0d2d-4361-923d-1246c91a694a" ImageBase64="" InformativeScreenshot="5def77d708b81ce39076b850129e0e7e.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+                </uix:NHover.Target>
+              </uix:NHover>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DisplayName="Click 'SVG'" sap:VirtualizedContainerService.HintSize="334,197" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V3">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/report/create?template_id=124460" DesignTimeRectangle="12, 82, 0, 0" DesignTimeScaleFactor="0.8999999761581421" ElementType="Icon" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='widget-5' tableRow='2' tag='path' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='widget-5' type='' tag='path' class='' aaname='' /&gt;" Guid="9bc1e3f8-a167-41c7-887c-f3fdd3502e98" ImageBase64="" InformativeScreenshot="a576586cca0a2056e4f1ce7910b8b4d6.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+                </uix:NClick.Target>
+              </uix:NClick>
+            </Parallel>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DelayBefore="1.5" DisplayName="Type Into 'INPUT' 2" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="762,258" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="WindowMessages" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Text="[PalabraCompetidor2]" Version="V3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/reports" DesignTimeRectangle="1873, 1001, 196, 29" DesignTimeScaleFactor="0.800000011920929" ElementType="InputBox" FullSelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl parentid='widget-5' tableRow='2' tag='INPUT' type='string' /&gt;" FuzzySelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl parentid='widget-5' class='se-input-2__area' tag='INPUT' type='string' aaname='' /&gt;" Guid="97d64a44-b61e-4067-89b6-1b24d7da0cbb" ImageBase64="" InformativeScreenshot="111c267ea009b3017550eb93d110f6d3.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DisplayName="Click 'Guardarkeyboard_arrow_d…' 2" sap:VirtualizedContainerService.HintSize="762,197" sap2010:WorkflowViewState.IdRef="NClick_5" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/reports" DesignTimeRectangle="1811, 1123, 104, 11" DesignTimeScaleFactor="0.800000011920929" ElementType="Text" FullSelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl aaname='Guardar' parentid='widget-5' tableRow='2' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl aaname='Guardar' parentid='widget-5' type='' tag='SPAN' class='se-button-2__text' check:innerText='GUARDAR' /&gt;" Guid="68c64cde-e48a-4413-8cb1-8047c247ae30" ImageBase64="" InformativeScreenshot="6abf14b952b9b625cc2ffd6b7b344987.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="1803, 1114, 120, 29" ElementType="Button" FullSelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl aaname='Guardarkeyboard_arrow_down' parentid='widget-5' tableRow='2' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl aaname='Guardarkeyboard_arrow_down' parentid='widget-5' type='' tag='BUTTON' class='se-button-2 se-button-2_primary se-button-2_size-full' check:innerText='GUARDAR' /&gt;" Guid="b0396e83-6fb2-44a5-b189-b255f9709338" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DisplayName="Click 'Guardarkeyboard_arrow_d…' 1" sap:VirtualizedContainerService.HintSize="762,197" sap2010:WorkflowViewState.IdRef="NClick_12" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/report/create?template_id=124460" DesignTimeRectangle="889, 668, 453, 44" DesignTimeScaleFactor="0.8999999761581421" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' parentid='widget-6' class='se-notification-2__wrapper' tag='DIV' aaname='' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' parentid='widget-6' class='se-notification-2__wrapper' tag='DIV' aaname='' check:innerText='No se puede generar una vista previa de esta sección' /&gt;" Guid="44fb4cc3-9f91-40ef-8a51-2d63bf6302ea" ImageBase64="" InformativeScreenshot="83f8e5904ee644c940d0065b0f8a28ac.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NMouseScroll KeyModifiers="{x:Null}" Direction="Up" DisplayName="Mouse Scroll" sap:VirtualizedContainerService.HintSize="762,152" sap2010:WorkflowViewState.IdRef="NMouseScroll_2" InteractionMode="HardwareEvents" MovementUnits="1" Version="V3" />
+            <Parallel DisplayName="Parallel Click en Editar Tercer Competidor" sap:VirtualizedContainerService.HintSize="762,284" sap2010:WorkflowViewState.IdRef="Parallel_3">
+              <uix:NHover DisplayName="Hover 'No se'" sap:VirtualizedContainerService.HintSize="334,197" HoverTime="1" sap2010:WorkflowViewState.IdRef="NHover_3" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V3">
+                <uix:NHover.Target>
+                  <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/report/create?template_id=124460" DesignTimeRectangle="889, 668, 453, 44" DesignTimeScaleFactor="0.8999999761581421" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' parentid='widget-6' class='se-notification-2__wrapper' tag='DIV' aaname='' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' parentid='widget-6' class='se-notification-2__wrapper' tag='DIV' aaname='' check:innerText='No se puede generar una vista previa de esta sección' /&gt;" Guid="efabf532-eb22-4e56-a67c-57e91c8ec95b" ImageBase64="" InformativeScreenshot="83f8e5904ee644c940d0065b0f8a28ac.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+                </uix:NHover.Target>
+              </uix:NHover>
+              <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DisplayName="Click 'SVG'" sap:VirtualizedContainerService.HintSize="334,197" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V3">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/report/create?template_id=124460" DesignTimeRectangle="12, 82, 0, 0" DesignTimeScaleFactor="0.8999999761581421" ElementType="Icon" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='widget-6' tableRow='2' tag='path' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='widget-6' type='' tag='path' class='' aaname='' /&gt;" Guid="8fec8217-ef23-46a7-91d2-78a6bd71ea45" ImageBase64="" InformativeScreenshot="a576586cca0a2056e4f1ce7910b8b4d6.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+                </uix:NClick.Target>
+              </uix:NClick>
+            </Parallel>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DelayBefore="1.5" DisplayName="Type Into 'INPUT' 3" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="762,258" sap2010:WorkflowViewState.IdRef="NTypeInto_3" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Text="[PalabraCompetidor3]" Version="V3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/reports" DesignTimeRectangle="1873, 1084, 196, 29" DesignTimeScaleFactor="0.800000011920929" ElementType="InputBox" FullSelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl parentid='widget-6' tableRow='2' tag='INPUT' type='string' /&gt;" FuzzySelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl parentid='widget-6' class='se-input-2__area' tag='INPUT' type='string' aaname='' /&gt;" Guid="12fcd113-817c-4bbb-a8cd-fe3aa6ff0ddf" ImageBase64="" InformativeScreenshot="dd7f99568af9d76a03e4298e4f66ed9e.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DisplayName="Click 'Guardarkeyboard_arrow_d…' 3" sap:VirtualizedContainerService.HintSize="762,197" sap2010:WorkflowViewState.IdRef="NClick_6" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/reports" DesignTimeRectangle="1811, 1106, 104, 11" DesignTimeScaleFactor="0.800000011920929" ElementType="Text" FullSelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl aaname='Guardar' parentid='widget-6' tableRow='2' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl aaname='Guardar' parentid='widget-6' type='' tag='SPAN' class='se-button-2__text' check:innerText='GUARDAR' /&gt;" Guid="753fecd9-a33b-4289-bf1b-0789f95579ce" ImageBase64="" InformativeScreenshot="48c6ee5e187e817de7e103796916cc42.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="1803, 1097, 120, 28" ElementType="Button" FullSelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl aaname='Guardarkeyboard_arrow_down' parentid='widget-6' tableRow='2' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl aaname='Guardarkeyboard_arrow_down' parentid='widget-6' type='' tag='BUTTON' class='se-button-2 se-button-2_primary se-button-2_size-full' check:innerText='GUARDAR' /&gt;" Guid="3f845b1a-20a4-4f8b-afbd-e65df9633d14" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Guardarkeyboard_arrow_d…' 3" sap:VirtualizedContainerService.HintSize="762,197" sap2010:WorkflowViewState.IdRef="NClick_9" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/reports" DesignTimeRectangle="1811, 1106, 104, 11" DesignTimeScaleFactor="0.800000011920929" ElementType="Text" FullSelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl aaname='Guardar' parentid='widget-6' tableRow='2' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl aaname='Guardar' parentid='widget-6' type='' tag='SPAN' class='se-button-2__text' check:innerText='GUARDAR' /&gt;" Guid="753fecd9-a33b-4289-bf1b-0789f95579ce" ImageBase64="" InformativeScreenshot="48c6ee5e187e817de7e103796916cc42.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="1803, 1097, 120, 28" ElementType="Button" FullSelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl aaname='Guardarkeyboard_arrow_down' parentid='widget-6' tableRow='2' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl class='content-reports__table' tag='TABLE' /&gt;&lt;webctrl aaname='Guardarkeyboard_arrow_down' parentid='widget-6' type='' tag='BUTTON' class='se-button-2 se-button-2_primary se-button-2_size-full' check:innerText='GUARDAR' /&gt;" Guid="3f845b1a-20a4-4f8b-afbd-e65df9633d14" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+            </uix:NClick>
+            <ui:InterruptibleDoWhile CurrentIndex="{x:Null}" Condition="[Not CompetidoresCargados]" DisplayName="Do While Validar que los competidores cargaron" sap:VirtualizedContainerService.HintSize="762,1653" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_1" MaxIterations="15">
+              <ui:InterruptibleDoWhile.Body>
+                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="512,1499" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NCheckState DisplayName="Check App State 'tripadvisor.es'" EnableIfExists="False" EnableIfNotExists="False" Exists="[booCompetidor1]" sap:VirtualizedContainerService.HintSize="450,217" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Timeout="2" Version="V3">
+                    <uix:NCheckState.Target>
+                      <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/reports" DesignTimeRectangle="1616, 142, 99, 30" DesignTimeScaleFactor="0.800000011920929" ElementType="Text" FullSelectorArgument="[string.Format(&quot;&lt;webctrl class='cr-overview__table' tag='TABLE' /&gt;&lt;webctrl class='research-head__query' tag='SPAN' aaname='{0}' /&gt;&quot;, PalabraCompetidor1)]" FuzzySelectorArgument="&lt;webctrl class='cr-overview__table' tag='TABLE' /&gt;&lt;webctrl class='research-head__query' type='' tag='SPAN' aaname='tripadvisor.es' check:text='tripadvisor.es' /&gt;" Guid="ec167b3b-b6a3-40da-8233-c931d43b5aaf" ImageBase64="" InformativeScreenshot="d63ca45f93f66dc1240201fda2169a07.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                    </uix:NCheckState.Target>
+                  </uix:NCheckState>
+                  <uix:NCheckState DisplayName="Check App State 'tripadvisor.es' 2" EnableIfExists="False" EnableIfNotExists="False" Exists="[booCompetidor2]" sap:VirtualizedContainerService.HintSize="450,217" sap2010:WorkflowViewState.IdRef="NCheckState_5" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Timeout="2" Version="V3">
+                    <uix:NCheckState.Target>
+                      <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/reports" CVScreenId="9c8aae55-5f1e-4c45-af10-0f5558b2df29" CvTextArea="1615, 1002, 102, 18" CvTextArgument="tripadvisor.co" CvType="Text" DesignTimeRectangle="1616, 995, 101, 30" DesignTimeScaleFactor="0.800000011920929" ElementType="Text" FullSelectorArgument="[string.Format(&quot;&lt;webctrl class='cr-overview__table' parentid='widget-5' tag='TABLE' /&gt;&lt;webctrl class='research-head__query' tag='SPAN' aaname='{0}' /&gt;&quot;, PalabraCompetidor2)]" FuzzySelectorArgument="&lt;webctrl class='cr-overview__table' parentid='widget-5' tag='TABLE' /&gt;&lt;webctrl class='research-head__query' type='' tag='SPAN' aaname='tripadvisor.co' check:text='tripadvisor.co' /&gt;" Guid="7137f1cd-34a2-4b2c-89ff-5076b4c8d7f7" InformativeScreenshot="fd36c329b62cef16cb3cbddfb0731193.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                    </uix:NCheckState.Target>
+                  </uix:NCheckState>
+                  <uix:NCheckState DisplayName="Check App State 'tripadvisor.es' 3 " EnableIfExists="False" EnableIfNotExists="False" Exists="[booCompetidor3]" sap:VirtualizedContainerService.HintSize="450,217" sap2010:WorkflowViewState.IdRef="NCheckState_3" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Timeout="2" Version="V3">
+                    <uix:NCheckState.Target>
+                      <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/reports" DesignTimeRectangle="1616, 918, 101, 30" DesignTimeScaleFactor="0.800000011920929" ElementType="Text" FullSelectorArgument="[string.Format(&quot;&lt;webctrl class='cr-overview__table' parentid='widget-6' tag='TABLE' /&gt;&lt;webctrl class='research-head__query' tag='SPAN' aaname='{0}' /&gt;&quot;, PalabraCompetidor3)]" FuzzySelectorArgument="&lt;webctrl class='cr-overview__table' parentid='widget-6' tag='TABLE' /&gt;&lt;webctrl class='research-head__query' type='' tag='SPAN' aaname='tripadvisor.co' check:text='tripadvisor.co' /&gt;" Guid="f4de2932-9763-46fa-92ad-3f99f0f9adad" ImageBase64="" InformativeScreenshot="9acbc39d65d5cc657fec7b2c920b693b.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+                    </uix:NCheckState.Target>
+                  </uix:NCheckState>
+                  <Assign DisplayName="Assign CompetidoresCargados" sap:VirtualizedContainerService.HintSize="450,121" sap2010:WorkflowViewState.IdRef="Assign_1">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Boolean">[CompetidoresCargados]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Boolean">[booCompetidor1 and booCompetidor2 and booCompetidor3]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <If Condition="[Not CompetidoresCargados]" DisplayName="If Not CompetidoresCargados" sap:VirtualizedContainerService.HintSize="450,642" sap2010:WorkflowViewState.IdRef="If_1">
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,381" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LogMessage DisplayName="Log Message Esperar" sap:VirtualizedContainerService.HintSize="354,183" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;Los competidores no han cargado, esperando...&quot;]" />
+                        <Delay DisplayName="Delay Tiempo_Espera_Competidores" Duration="[TimeSpan.Parse(in_Config(&quot;Tiempo_Espera_Competidores&quot;).ToString)]" sap:VirtualizedContainerService.HintSize="354,113" sap2010:WorkflowViewState.IdRef="Delay_1" />
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,100" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </ui:InterruptibleDoWhile.Body>
+            </ui:InterruptibleDoWhile>
+            <If Condition="[CompetidoresCargados]" DisplayName="If CompetidoresCargados" sap:VirtualizedContainerService.HintSize="762,1682" sap2010:WorkflowViewState.IdRef="If_2">
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,251" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message Exito" sap:VirtualizedContainerService.HintSize="354,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[&quot;Los competidores cargaron correctamente&quot;]" />
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="592,1268" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="x:Int32" Name="IndexCompetidores" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:ForEach x:TypeArguments="x:String" CurrentIndex="[IndexCompetidores]" DisplayName="For Each competidor" sap:VirtualizedContainerService.HintSize="530,626" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_dt_Competidores.AsEnumerable.Select(Function(DR) DR(&quot;Column-0 Url&quot;).ToString).Take(3).ToList]">
+                    <ui:ForEach.Body>
+                      <ActivityAction x:TypeArguments="x:String">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="x:String" Name="currentText" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="496,472" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                          <Sequence.Variables>
+                            <Variable x:TypeArguments="x:String" Name="IndexSelector" />
+                          </Sequence.Variables>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Assign DisplayName="Assign IndexSelector" sap:VirtualizedContainerService.HintSize="434,122" sap2010:WorkflowViewState.IdRef="Assign_2">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[IndexSelector]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[(IndexCompetidores+4).ToString]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <uix:NCheckState DisplayName="Check App State 'No se'" EnableIfNotExists="False" Exists="[NoDatosEncontrados]" sap:VirtualizedContainerService.HintSize="434,265" sap2010:WorkflowViewState.IdRef="NCheckState_6" ScopeIdentifier="71bce306-eed1-4a7f-b26b-5e7caf228485" Version="V3">
+                            <uix:NCheckState.IfExists>
+                              <ui:Break DisplayName="Break Loop competidores" sap:VirtualizedContainerService.HintSize="334,25" sap2010:WorkflowViewState.IdRef="Break_2" />
+                            </uix:NCheckState.IfExists>
+                            <uix:NCheckState.Target>
+                              <uix:TargetAnchorable BrowserURL="https://online.seranking.com/admin.reports.list.html#/reports" CVScreenId="69361cec-5c21-41c7-a9d7-8b3fc0a0d810" CvElementArea="1635, 794, 407, 44" CvType="InputBox" DesignTimeRectangle="1675, 808, 349, 14" DesignTimeScaleFactor="0.800000011920929" ElementType="Text" FullSelectorArgument="[string.Format(&quot;&lt;webctrl parentid='widget-{0}' tableRow='1' tag='TABLE' /&gt;&lt;webctrl isleaf='1' tableRow='1' tag='DIV' aaname='No se han encontrado datos sobre*' /&gt;&quot;, IndexSelector)]" FuzzySelectorArgument="&lt;webctrl parentid='widget-5' tag='TABLE' /&gt;&lt;webctrl isleaf='1' type='' tag='DIV' aaname='No se han encontrado datos sobre*' class='se-notification-content se-notification-2__content' check:text='No se han encontrado datos sobre fulano.perez' /&gt;" Guid="b0947199-7c46-4b3c-840f-6ad0d9adb59f" InformativeScreenshot="c9ba7cefd535d2ee51690abcaf22c884.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                            </uix:NCheckState.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NCheckState>
+                        </Sequence>
+                      </ActivityAction>
+                    </ui:ForEach.Body>
+                  </ui:ForEach>
+                  <If Condition="[NoDatosEncontrados]" DisplayName="If NoDatosEncontrados" sap:VirtualizedContainerService.HintSize="530,557" sap2010:WorkflowViewState.IdRef="If_4">
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,198" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Throw DisplayName="Throw BE" Exception="[New BusinessRuleException(&quot;No se han encontrado datos sobre uno o mas competidores&quot;)]" sap:VirtualizedContainerService.HintSize="354,113" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,198" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Throw DisplayName="Throw SE" Exception="[New SystemException(&quot;Error cargando los competidores&quot;)]" sap:VirtualizedContainerService.HintSize="354,113" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </If.Else>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 3456, 1416" BrowserType="Edge" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAIBJREFUOE9jGHjguOTxFofFj/6TjJc83gw2AMRxX/VYCMwhEoDUg/SBOXAGAQB06VuQWhAN4pNsAEgdDMP4cAkwAw04LHn0DiSHbCMMw/ggGrcBWDSg80E0nEGMjeh8EI0wAIsCQnwQPUgMIDUhOa97Igw3gNykDNIHNmCAAQMDAN/CJcxWl7YbAAAAAElFTkSuQmCC" InformativeScreenshot="51b777f396d578e6b8f6a37395dfba6c.jpg" Selector="&lt;html app='msedge.exe' title='SE Ranking' /&gt;" Title="SE Ranking" Url="https://online.seranking.com/*" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>
